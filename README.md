@@ -90,3 +90,32 @@ Automatic arming with SmartThings automation:
 <img src="images/1a4226aa-3c16-4bb7-ba99-e09b95e8407d.jpg" alt="Printed enclosure">
 <img src="images/3ffe0762-7ed0-453d-8ca0-904ed143c502.jpg" alt="Printed enclosure, second view">
 
+## Known limitations
+
+This is a prototype, and I know it has its weak spots:
+
+- The board is mostly hand made on a perfboard, so it may not be very reliable.
+- There is no fuse.
+- The terminal block for the LED strip will most likely not handle 10A.
+- I used whatever wires I had at hand.
+- There are no protection diodes.
+
+If I ever build a second version, I would definitely:
+
+- use a different temperature sensor and place it far away from the voltage regulators
+- order an etched PCB, for example from JLCPCB
+- add a fuse and protection diodes
+
+It works fine in my home, but treat it as a proof of concept and not as a finished product.
+
+## Future plans
+
+I want to build a better control unit with:
+
+- a keypad for entering a code
+- a display
+- my own firmware handling the Matter protocol, probably on an STM32, with the ESP32 used for networking over AT commands
+- battery backup, so the logic keeps working entirely locally when the network goes down
+- schematic needs to be added
+
+The last point matters because when my local network is down, the TV cannot reach the device, and right now the alarm depends on that connection.
